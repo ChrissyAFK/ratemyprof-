@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-firefox/
+artifacts/
+*.zip
+
+# Test / coverage
+coverage/
+
+# Vite
+.vite/
+stats.html
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

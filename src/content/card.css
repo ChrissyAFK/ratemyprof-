@@ -1,0 +1,317 @@
+/* Styles for the injected summary card. Scoped to the card's Shadow DOM, so
+   these never touch the RateMyProfessors page (and its CSS never touches us).
+   `all: initial` neutralizes inherited page styles; custom properties survive. */
+
+:host {
+  all: initial;
+  display: block;
+  contain: content;
+  --rmp-bg: #ffffff;
+  --rmp-fg: #0f172a;
+  --rmp-muted: #64748b;
+  --rmp-border: #e2e8f0;
+  --rmp-accent: #7c3aed;
+  --rmp-accent-2: #4f46e5;
+  --rmp-pro: #16a34a;
+  --rmp-con: #dc2626;
+  --rmp-warn: #d97706;
+  --rmp-chip: #f1f5f9;
+  --rmp-shadow: 0 4px 24px rgba(2, 6, 23, 0.1);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rmp-fg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --rmp-bg: #0b1220;
+    --rmp-fg: #e2e8f0;
+    --rmp-muted: #94a3b8;
+    --rmp-border: #1e293b;
+    --rmp-chip: #1e293b;
+    --rmp-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.rmp-card {
+  background: var(--rmp-bg);
+  border: 1px solid var(--rmp-border);
+  border-radius: 14px;
+  box-shadow: var(--rmp-shadow);
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.rmp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, var(--rmp-accent), var(--rmp-accent-2));
+  color: #fff;
+}
+.rmp-logo {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.rmp-logo span {
+  opacity: 0.8;
+}
+.rmp-spacer {
+  flex: 1;
+}
+.rmp-badge {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+.rmp-iconbtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  opacity: 0.85;
+}
+.rmp-iconbtn:hover {
+  opacity: 1;
+}
+
+.rmp-body {
+  padding: 14px 16px;
+}
+
+.rmp-statgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rmp-stat {
+  background: var(--rmp-chip);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--rmp-muted);
+}
+.rmp-stat b {
+  color: var(--rmp-fg);
+  font-size: 13px;
+}
+
+.rmp-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rmp-select {
+  font: inherit;
+  font-size: 12px;
+  color: var(--rmp-fg);
+  background: var(--rmp-bg);
+  border: 1px solid var(--rmp-border);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.rmp-tldr {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.rmp-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 560px) {
+  .rmp-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rmp-section {
+  margin-top: 14px;
+}
+.rmp-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rmp-muted);
+  margin: 0 0 6px;
+}
+.rmp-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.rmp-list li {
+  margin: 3px 0;
+}
+.rmp-pro li::marker {
+  color: var(--rmp-pro);
+}
+.rmp-con li::marker {
+  color: var(--rmp-con);
+}
+.rmp-text {
+  margin: 0;
+}
+
+.rmp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rmp-tag {
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--rmp-chip);
+}
+
+.rmp-sentiment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.rmp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.rmp-dot.positive {
+  background: var(--rmp-pro);
+}
+.rmp-dot.mixed {
+  background: var(--rmp-warn);
+}
+.rmp-dot.negative {
+  background: var(--rmp-con);
+}
+
+.rmp-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rmp-border);
+}
+.rmp-button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--rmp-accent);
+  padding: 8px 14px;
+  border-radius: 9px;
+}
+.rmp-button:hover {
+  background: var(--rmp-accent-2);
+}
+.rmp-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.rmp-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  color: var(--rmp-accent);
+  padding: 0;
+}
+.rmp-link:hover {
+  text-decoration: underline;
+}
+.rmp-foot {
+  font-size: 11px;
+  color: var(--rmp-muted);
+}
+.rmp-foot.right {
+  margin-left: auto;
+}
+
+.rmp-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--rmp-muted);
+}
+.rmp-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--rmp-border);
+  border-top-color: var(--rmp-accent);
+  border-radius: 50%;
+  animation: rmp-spin 0.8s linear infinite;
+  flex: none;
+}
+@keyframes rmp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rmp-progress {
+  height: 6px;
+  background: var(--rmp-chip);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.rmp-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rmp-accent), var(--rmp-accent-2));
+  transition: width 0.3s ease;
+}
+.rmp-skeleton {
+  height: 12px;
+  background: linear-gradient(90deg, var(--rmp-chip), var(--rmp-border), var(--rmp-chip));
+  background-size: 200% 100%;
+  animation: rmp-shimmer 1.2s infinite;
+  border-radius: 6px;
+  margin: 9px 0;
+}
+.rmp-skeleton.w70 {
+  width: 70%;
+}
+.rmp-skeleton.w40 {
+  width: 40%;
+}
+@keyframes rmp-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.rmp-error {
+  font-size: 13px;
+  color: var(--rmp-con);
+  margin: 0 0 10px;
+}

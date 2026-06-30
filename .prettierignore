@@ -1,0 +1,6 @@
+dist
+dist-firefox
+coverage
+node_modules
+*.min.*
+package-lock.json
